@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: inkspace-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: inkspace
+      POSTGRES_PASSWORD: inkspace123
+      POSTGRES_DB: inkspace
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inkspace -d inkspace"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    name: inkspace_postgres_data
