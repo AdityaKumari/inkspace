@@ -8,18 +8,20 @@ datasource db {
 }
 
 model User {
-  id        Int       @id @default(autoincrement())
-  name      String?   @db.VarChar(100)
-  username  String    @db.VarChar(50)
-  email     String    @unique @db.VarChar(255)
-  password  String    @db.VarChar(255)
-  createdAt DateTime? @default(now()) @map("created_at") @db.Timestamp(6)
-  posts     posts[]
-  role      String    @default("USER")
+  id           Int       @id @default(autoincrement())
+  name         String?   @db.VarChar(100)
+  username     String    @unique @db.VarChar(50)
+  email        String    @unique @db.VarChar(255)
+  password     String    @db.VarChar(255)
+  age          String    @db.Text
+  bio          String?   @db.VarChar(300)
+  profileImage String?   @map("profile_image") @db.VarChar(500)
+  createdAt    DateTime? @default(now()) @map("created_at") @db.Timestamp(6)
+  role         String    @default("USER")
+  posts        posts[]
 
   @@map("users")
 }
-
 model posts {
   id         Int       @id @default(autoincrement())
   user_id    Int

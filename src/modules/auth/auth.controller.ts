@@ -3,7 +3,7 @@ import { getLogInUser, getSignUpUser } from "./auth.service.js";
 
 export const signUp = async (req: Request, res: Response) =>{
 
-    const {name, email, userName, password} = req.body;
+    const {name, email, userName, password, age, bio} = req.body;
     if (!name || !email || !userName || !password){
         return res.status(400).json({
             success: false,
@@ -28,7 +28,9 @@ try{
         email,
         password,
         userName,
-        role: 'User'
+        role: 'User',
+        age,
+        bio
     })
     return res.status(201).json({
         status: true,
